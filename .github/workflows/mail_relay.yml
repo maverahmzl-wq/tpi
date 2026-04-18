@@ -1,0 +1,21 @@
+name: Contact Mail Relay
+
+on:
+  repository_dispatch:
+    types: [send_contact_mail]
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Email
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          username: maverahmzl@gmail.com
+          password: ${{ secrets.APP_PASS }} # Buraya dokunma, Secrets'tan alacak
+          subject: "${{ github.event.client_payload.subject }}"
+          to: maverahmzl@gmail.com
+          from: "Contact Portal v2.6"
+          body: "Yeni Mesaj:\n\n${{ github.event.client_payload.message }}"
